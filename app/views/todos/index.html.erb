@@ -1,11 +1,13 @@
-<h1 class="text-2xl font-bold">Todos</h1>
+<div class="grid justify-center">
+<h1 class="text-2xl font-bold md-12">Todos</h1>
 <ul class="list-disc">
   <% @todos.each do |todo| %>
     <li class="flex justify-between">
       <%= todo.task %> <%= todo.completed ? "(Done)" : "" %>
-      <%= link_to "Edit", edit_todo_path(todo), class: "text-blue-500" %>
-      <%= button_to "Delete", todo_path(todo), method: :delete, class: "text-red-500" %>
+      <%= link_to "Edit", edit_todo_path(todo), class: "ml-8 text-blue-500" %>
+      <%= button_to "Delete", todo_path(todo), method: :delete, class: "ml-8 text-red-500" %>
     </li>
   <% end %>
 </ul>
-<%= link_to "New Todo", new_todo_path, class: "bg-blue-500 text-white px-4 py-2" %>
+<%= link_to "New Todo", new_todo_path, class: "bg-blue-500 text-white px-4 py-2 mr-24" %>
+</div>
