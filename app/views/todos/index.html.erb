@@ -1,4 +1,11 @@
-<div>
-  <h1 class="font-bold text-2xl">Todos#index</h1>
-  <p>Find me in app/views/todos/index.html.erb</p>
-</div>
+<h1 class="text-2xl font-bold">Todos</h1>
+<ul class="list-disc">
+  <% @todos.each do |todo| %>
+    <li class="flex justify-between">
+      <%= todo.task %> <%= todo.completed ? "(Done)" : "" %>
+      <%= link_to "Edit", edit_todo_path(todo), class: "text-blue-500" %>
+      <%= button_to "Delete", todo_path(todo), method: :delete, class: "text-red-500" %>
+    </li>
+  <% end %>
+</ul>
+<%= link_to "New Todo", new_todo_path, class: "bg-blue-500 text-white px-4 py-2" %>

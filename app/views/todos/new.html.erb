@@ -1,0 +1,8 @@
+<h1 class="text-2xl font-bold">New Todo</h1>
+<%= form_with model: @todo do |form| %>
+  <%= form.label :task %>
+  <%= form.text_field :task, class: "border p-2" %>
+  <%= form.label :completed %>
+  <%= form.check_box :completed %>
+  <%= form.submit "Create", class: "bg-green-500 text-white px-4 py-2" %>
+<% end %>
